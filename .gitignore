@@ -1,0 +1,16 @@
+# build output
+/kiiteru
+
+# secrets and local config
+.env
+.env.*
+!.env.example
+
+# databases and backups (user data)
+*.db
+*.db-shm
+*.db-wal
+backup-*/
+
+# imports / scratch
+*.zip

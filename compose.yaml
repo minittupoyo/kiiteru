@@ -1,0 +1,26 @@
+services:
+  kiiteru:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "${KIITERU_PORT:-8080}:8080"
+    environment:
+      # MusicBrainz requires a contact in the User-Agent.
+      KIITERU_MB_UA: ${KIITERU_MB_UA:?set KIITERU_MB_UA, e.g. "kiiteru/0.1 (you@example.com)"}
+      MB_OAUTH_CLIENT_ID: ${MB_OAUTH_CLIENT_ID:-}
+      MB_OAUTH_CLIENT_SECRET: ${MB_OAUTH_CLIENT_SECRET:-}
+      KIITERU_BASE_URL: ${KIITERU_BASE_URL:-}
+      KIITERU_OAUTH_SCOPE: ${KIITERU_OAUTH_SCOPE:-}
+      KIITERU_DAILY_LIMIT: ${KIITERU_DAILY_LIMIT:-20000}          # listens per user per 24h, 0 = unlimited
+      KIITERU_MB_QUEUE_PER_USER: ${KIITERU_MB_QUEUE_PER_USER:-500}
+      KIITERU_MAX_USERS: ${KIITERU_MAX_USERS:-0}                   # 0 = unlimited
+      KIITERU_IMPORT_MAX_MB: ${KIITERU_IMPORT_MAX_MB:-100}        # max upload size for history import
+      LB_TOKEN: ${LB_TOKEN:-}                                      # ListenBrainz user token: enables its metadata matcher
+      KIITERU_ITUNES: ${KIITERU_ITUNES:-on}                        # "off" disables iTunes cover lookups
+      KIITERU_ITUNES_COUNTRY: ${KIITERU_ITUNES_COUNTRY:-JP}
+      KIITERU_SIGNUP: ${KIITERU_SIGNUP:-closed}   # "open" lets any MusicBrainz account register
+    volumes:
+      - kiiteru-data:/data
+
+volumes:
+  kiiteru-data:
